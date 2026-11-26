@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "convoca"
+version = "0.2.0"
+description = "Train convolutional neural networks to represent cellular automata"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "William Gilpin" },
+]
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "jupyter>=1.0",
+    "ipykernel>=6.29",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+]
+
+[project.scripts]
+convoca-benchmark = "convoca.benchmark:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["convoca"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
